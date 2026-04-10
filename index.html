@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ValGrow Vector Protocol™ — Search Intelligence Pricing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080808;--bg2:#0F0F0F;--bg3:#161616;--bg4:#1E1E1E;--bg5:#262626;
+  --gold:#C8A84B;--gold2:#E8C96A;--gold-dim:rgba(200,168,75,0.12);
+  --gold-line:rgba(200,168,75,0.25);
+  --text:#F5F2EC;--text2:#A8A49C;--text3:#5A5750;--text4:#3A3830;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.1);
+  --blue:#4A90D9;--blue-dim:rgba(74,144,217,0.12);
+  --green:#4CAF7D;--green-dim:rgba(76,175,125,0.1);--red:#E05252;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.65;overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-thumb{background:var(--gold-line);}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4;}
+
+/* HERO */
+.hero{position:relative;padding:100px 40px 72px;text-align:center;overflow:hidden;}
+.hero-glow{position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(200,168,75,0.07) 0%,transparent 65%);pointer-events:none;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(200,168,75,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(200,168,75,0.035) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 0%,transparent 70%);pointer-events:none;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-line);background:var(--gold-dim);padding:5px 14px;border-radius:2px;margin-bottom:24px;}
+.hero-tag::before{content:'◆';font-size:7px;}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;}
+.hero-h1{font-family:'Syne',sans-serif;font-size:clamp(38px,5.5vw,66px);font-weight:800;line-height:1.04;color:var(--text);margin-bottom:14px;letter-spacing:-.025em;}
+.hero-h1 em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--gold);font-weight:400;}
+.hero-sub{font-size:16px;color:var(--text2);max-width:520px;margin:0 auto 36px;line-height:1.7;}
+
+/* PROOF STRIP */
+.proof-strip{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:44px;}
+.proof-pill{display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--border2);padding:6px 14px;border-radius:20px;font-size:12px;color:var(--text2);}
+.proof-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;}
+.proof-pill strong{color:var(--text);}
+
+/* BILLING */
+.billing-wrap{display:flex;justify-content:center;margin-bottom:56px;}
+.billing-toggle{display:inline-flex;align-items:center;gap:4px;background:var(--bg3);border:1px solid var(--border2);border-radius:40px;padding:4px;}
+.bt-opt{font-size:12px;font-weight:500;padding:7px 18px;border-radius:30px;cursor:pointer;transition:all .18s;color:var(--text3);user-select:none;}
+.bt-opt.active{background:var(--bg5);color:var(--text);}
+.bt-save{font-size:10px;background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-line);padding:2px 8px;border-radius:10px;font-family:'DM Mono',monospace;}
+
+/* PRICING ANCHOR */
+.anchor-bar{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:16px;font-size:12px;color:var(--text3);font-family:'DM Mono',monospace;letter-spacing:.06em;}
+.anchor-bar::before,.anchor-bar::after{content:'';flex:1;max-width:80px;height:1px;background:var(--border2);}
+
+/* TIERS */
+.tiers-wrap{max-width:1160px;margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;align-items:stretch;}
+.tier{border:1px solid var(--border);background:var(--bg2);position:relative;display:flex;flex-direction:column;transition:border-color .2s;}
+.tier:first-child{border-radius:8px 0 0 8px;}
+.tier:last-child{border-radius:0 8px 8px 0;}
+.tier:not(:last-child){border-right:none;}
+.tier:hover{border-color:rgba(255,255,255,0.12);z-index:1;}
+.tier.featured{border:1px solid var(--gold-line);background:var(--bg3);z-index:2;margin:-8px 0;border-radius:8px !important;box-shadow:0 0 60px rgba(200,168,75,0.08);}
+.tier.featured+.tier{border-left:none;}
+.featured-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--bg);font-family:'DM Mono',monospace;font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:3px 12px;border-radius:10px;white-space:nowrap;}
+
+/* TIER HEAD */
+.tier-head{padding:26px 22px 16px;border-bottom:1px solid var(--border);}
+.tier-name{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;}
+.tier.featured .tier-name{color:var(--gold);}
+
+/* PSYCHOLOGY PRICING */
+.tier-was{font-size:11px;color:var(--text4);font-family:'DM Mono',monospace;text-decoration:line-through;margin-bottom:2px;min-height:16px;}
+.tier-price{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;color:var(--text);line-height:1;letter-spacing:-.02em;}
+.tier-price .cur{font-size:15px;font-weight:500;color:var(--text2);vertical-align:super;margin-right:1px;}
+.tier-price .per{font-size:12px;font-weight:400;color:var(--text3);}
+.tier-annual-note{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;margin-top:4px;min-height:16px;}
+.tier-desc{font-size:12px;color:var(--text3);margin-top:10px;line-height:1.5;}
+.tier-save-badge{display:inline-block;font-size:10px;font-family:'DM Mono',monospace;background:var(--green-dim);color:var(--green);border:1px solid rgba(76,175,125,0.2);padding:2px 8px;border-radius:10px;margin-top:6px;}
+
+.tier-cta{margin:14px 22px 0;}
+.btn{display:block;width:100%;text-align:center;padding:10px 16px;border-radius:4px;font-size:13px;font-weight:500;cursor:pointer;transition:all .18s;text-decoration:none;border:none;font-family:'DM Sans',sans-serif;}
+.btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--text2);}
+.btn-ghost:hover{border-color:var(--text3);color:var(--text);}
+.btn-gold{background:var(--gold);color:var(--bg);font-weight:600;}
+.btn-gold:hover{background:var(--gold2);}
+.btn-outline-gold{background:transparent;border:1px solid var(--gold-line);color:var(--gold);}
+.btn-outline-gold:hover{background:var(--gold-dim);}
+
+/* FEATURES */
+.tier-features{padding:18px 22px;flex:1;}
+.flabel{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--text4);margin:14px 0 7px;}
+.flabel:first-child{margin-top:0;}
+.frow{display:flex;align-items:flex-start;gap:8px;padding:4px 0;font-size:12px;color:var(--text2);line-height:1.45;}
+.frow.hl{color:var(--text);}
+.fi{flex-shrink:0;margin-top:2px;font-size:10px;}
+.fi.y{color:var(--green);}
+.fi.n{color:var(--text4);}
+.fi.g{color:var(--gold);}
+.fval{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);background:var(--gold-dim);border:1px solid var(--gold-line);padding:1px 6px;border-radius:2px;white-space:nowrap;flex-shrink:0;margin-left:auto;}
+
+/* CASE STUDY SECTION */
+.proof-section{max-width:960px;margin:0 auto;padding:0 24px 80px;}
+.proof-header{text-align:center;margin-bottom:40px;}
+.section-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:block;}
+.section-title{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--text);letter-spacing:-.01em;}
+.section-title em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--gold);font-weight:400;}
+
+.case-card{background:var(--bg2);border:1px solid var(--border2);border-radius:8px;overflow:hidden;}
+.case-top{padding:28px 32px 24px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+.case-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.case-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--text);line-height:1.15;margin-bottom:8px;}
+.case-sub{font-size:13px;color:var(--text2);line-height:1.65;max-width:460px;}
+.case-stats{display:flex;gap:20px;flex-wrap:wrap;flex-shrink:0;}
+.stat-box{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:14px 18px;text-align:center;min-width:100px;}
+.stat-val{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--gold);line-height:1;}
+.stat-label{font-size:10px;color:var(--text3);margin-top:4px;font-family:'DM Mono',monospace;letter-spacing:.06em;}
+
+.case-ai{padding:20px 32px;border-bottom:1px solid var(--border);}
+.ai-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;}
+.ai-models{display:flex;gap:8px;flex-wrap:wrap;}
+.ai-chip{display:flex;align-items:center;gap:6px;background:var(--bg4);border:1px solid var(--border2);padding:5px 12px;border-radius:20px;font-size:11px;color:var(--text2);}
+.ai-chip .dot{width:5px;height:5px;border-radius:50%;background:var(--green);}
+.ai-chip strong{color:var(--text);}
+
+.case-bottom{padding:16px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.case-cta-text{font-size:13px;color:var(--text3);}
+.case-cta-text strong{color:var(--text2);}
+.case-link{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-line);padding-bottom:1px;transition:border-color .15s;}
+.case-link:hover{border-bottom-color:var(--gold);}
+
+/* COMPARE TABLE */
+.compare-wrap{max-width:1000px;margin:0 auto;padding:0 24px 80px;}
+.compare-header{text-align:center;margin-bottom:40px;}
+.ctbl{width:100%;border-collapse:collapse;}
+.ctbl th{padding:12px 16px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border2);text-align:center;background:var(--bg2);}
+.ctbl th:first-child{text-align:left;width:32%;}
+.ctbl th.fc{color:var(--gold);background:var(--bg3);}
+.ctbl td{padding:10px 16px;font-size:12.5px;color:var(--text2);border-bottom:1px solid var(--border);text-align:center;vertical-align:middle;}
+.ctbl td:first-child{text-align:left;color:var(--text);font-size:12.5px;}
+.ctbl td.fc{background:rgba(200,168,75,0.03);}
+.ctbl tr:hover td{background:rgba(255,255,255,0.02);}
+.ctbl tr:hover td.fc{background:rgba(200,168,75,0.05);}
+.ctbl .sr td{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--text4);padding:14px 16px 5px;border-bottom:none;background:var(--bg) !important;}
+.cy{color:var(--green);font-size:13px;}
+.cn{color:var(--text4);font-size:13px;}
+.cg{font-size:10px;color:var(--gold);font-family:'DM Mono',monospace;}
+.cadd{font-size:10px;color:var(--gold);font-family:'DM Mono',monospace;background:var(--gold-dim);padding:1px 6px;border-radius:2px;}
+
+/* SCALES */
+.scales-wrap{max-width:1000px;margin:0 auto;padding:0 24px 80px;}
+.scales-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px;}
+.sc{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:18px 20px;}
+.sc-title{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.sr2{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.sr2:last-child{border-bottom:none;}
+.sr2-t{color:var(--text3);}
+.sr2-v{font-family:'DM Mono',monospace;font-size:10px;color:var(--text);}
+.sr2-v.g{color:var(--gold);}
+
+/* CTA */
+.cta-wrap{max-width:900px;margin:0 auto;padding:0 24px 80px;}
+.cta-box{background:var(--bg2);border:1px solid var(--gold-line);border-radius:8px;padding:40px;position:relative;overflow:hidden;text-align:center;}
+.cta-box::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(200,168,75,0.06),transparent 60%);pointer-events:none;}
+.cta-title{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--text);margin-bottom:8px;position:relative;}
+.cta-sub{font-size:14px;color:var(--text2);line-height:1.65;max-width:480px;margin:0 auto 28px;position:relative;}
+.cta-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;}
+.cta-btns .btn{width:auto;padding:12px 28px;font-size:14px;}
+.cta-note{font-size:11px;color:var(--text3);margin-top:16px;position:relative;font-family:'DM Mono',monospace;letter-spacing:.04em;}
+
+/* DIVIDER */
+.div{height:1px;background:var(--border);max-width:1160px;margin:0 auto 80px;}
+
+/* BILINGUAL */
+.bil-note{text-align:center;padding:0 24px;margin-bottom:52px;}
+.bil-pill{display:inline-flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--border2);padding:8px 16px;border-radius:4px;font-size:12px;color:var(--text2);}
+.bil-pill strong{color:var(--text);}
+
+/* PHASE PILLS */
+.phases{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:48px;}
+.pp{display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--border2);padding:6px 12px;border-radius:20px;font-size:11px;color:var(--text2);}
+.pp .pn{font-family:'DM Mono',monospace;font-size:9px;color:var(--gold);background:var(--gold-dim);padding:1px 6px;border-radius:8px;}
+
+/* ANIMS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.hero-tag{animation:fadeUp .4s ease both .05s;}
+.hero-h1{animation:fadeUp .4s ease both .1s;}
+.hero-sub{animation:fadeUp .4s ease both .16s;}
+.proof-strip{animation:fadeUp .4s ease both .2s;}
+.billing-wrap{animation:fadeUp .4s ease both .26s;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .tiers-wrap{grid-template-columns:1fr 1fr;gap:12px;}
+  .tier:first-child,.tier:last-child{border-radius:6px;}
+  .tier:not(:last-child){border-right:1px solid var(--border);}
+  .tier.featured{margin:0;border-radius:6px !important;}
+  .tier.featured+.tier{border-left:1px solid var(--border);}
+  .scales-grid{grid-template-columns:1fr 1fr;}
+  .case-top{flex-direction:column;}
+  .compare-wrap{overflow-x:auto;}
+}
+@media(max-width:600px){
+  .tiers-wrap{grid-template-columns:1fr;padding:0 16px 60px;}
+  .hero{padding:72px 20px 56px;}
+  .scales-grid{grid-template-columns:1fr;}
+  .cta-box{padding:28px 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+  <div style="position:relative;z-index:1;">
+    <div class="hero-tag">ValGrow Vector Protocol™</div>
+    <p class="hero-eyebrow">Search Intelligence · Dubai & GCC</p>
+    <h1 class="hero-h1">One Protocol.<br><em>Total Visibility.</em></h1>
+    <p class="hero-sub">Rank on Google. Become the answer AI recommends. Both — simultaneously. This is not SEO. This is not GEO. This is the Vector Protocol.</p>
+
+    <!-- LIVE PROOF PILLS -->
+    <div class="proof-strip">
+      <div class="proof-pill"><span class="dot"></span><span>Ranked <strong>#2 on Google</strong> in 10 days</span></div>
+      <div class="proof-pill"><span class="dot"></span><span><strong>6 / 6 AI models</strong> citing ValGrow</span></div>
+      <div class="proof-pill"><span class="dot"></span><span>Cited in <strong>ChatGPT, Perplexity, Claude, Grok</strong></span></div>
+      <div class="proof-pill"><span class="dot"></span><span><strong>100%</strong> AI citation rate</span></div>
+    </div>
+
+    <div class="phases">
+      <div class="pp"><span class="pn">01</span>Entity Calibration</div>
+      <div class="pp"><span class="pn">01</span>Knowledge Graph</div>
+      <div class="pp"><span class="pn">02</span>Semantic Sync</div>
+      <div class="pp"><span class="pn">02</span>Topical Authority</div>
+      <div class="pp"><span class="pn">03</span>Citation Supremacy</div>
+      <div class="pp"><span class="pn">03</span>Zero-Click Dominance</div>
+    </div>
+
+    <!-- BILLING TOGGLE -->
+    <div class="billing-wrap">
+      <div class="billing-toggle">
+        <div class="bt-opt active" onclick="setBilling('monthly',this)">Monthly</div>
+        <div class="bt-opt" onclick="setBilling('annual',this)">Annual &nbsp;<span class="bt-save">Save 20%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BILINGUAL NOTE -->
+<div class="bil-note">
+  <div class="bil-pill">🌐 <strong>Bilingual optimisation available</strong> — Arabic + English AI visibility upon request</div>
+</div>
+
+<!-- PSYCHOLOGICAL ANCHOR -->
+<div class="anchor-bar">Most clients recover their investment within the first 60 days</div>
+
+<!-- TIERS -->
+<div class="tiers-wrap">
+
+  <!-- STARTER -->
+  <div class="tier">
+    <div class="tier-head">
+      <div class="tier-name">Vector Starter</div>
+      <div class="tier-was" id="was-0">AED 2,400</div>
+      <div class="tier-price"><span class="cur">AED</span><span class="pnum" data-m="1,800" data-a="1,440">1,800</span><span class="per"> /mo</span></div>
+      <div class="tier-annual-note" id="ann-0"></div>
+      <div class="tier-save-badge" id="save-0">You save AED 600/mo vs à la carte</div>
+      <div class="tier-desc">For businesses that want to appear in AI answers and rank on Google — without the enterprise price tag.</div>
+    </div>
+    <div class="tier-cta"><a href="https://wa.me/971552848110?text=Hi%2C%20I%27d%20like%20a%20free%20AI%20Visibility%20Audit%20for%20my%20business%20%E2%80%94%20interested%20in%20Vector%20Starter" class="btn btn-ghost" target="_blank">Get Free Audit</a></div>
+    <div class="tier-features">
+      <div class="flabel">Keywords / month</div>
+      <div class="frow hl"><span class="fi g">◆</span><span>AI search keywords</span><span class="fval">5</span></div>
+      <div class="frow hl"><span class="fi g">◆</span><span>SEO keywords</span><span class="fval">5</span></div>
+      <div class="flabel">Content & Citations</div>
+      <div class="frow"><span class="fi y">✓</span><span>Citation-ready blog posts</span><span class="fval">2</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>FAQ citation pages</span><span class="fval">1</span></div>
+      <div class="flabel">AI Platforms</div>
+      <div class="frow"><span class="fi y">✓</span><span>ChatGPT tracking</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Google AI Overviews</span></div>
+      <div class="frow"><span class="fi n">—</span><span style="color:var(--text3)">Perplexity tracking</span></div>
+      <div class="frow"><span class="fi n">—</span><span style="color:var(--text3)">Gemini / Claude</span></div>
+      <div class="flabel">Technical</div>
+      <div class="frow"><span class="fi y">✓</span><span>Initial technical audit</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Schema + JSON-LD setup</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Knowledge Graph entry</span></div>
+      <div class="frow"><span class="fi n">—</span><span style="color:var(--text3)">Ongoing tech monitoring</span></div>
+      <div class="flabel">Reporting</div>
+      <div class="frow"><span class="fi y">✓</span><span>Monthly visibility report</span></div>
+      <div class="frow"><span class="fi n">—</span><span style="color:var(--text3)">Competitor tracking</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Email support</span></div>
+    </div>
+  </div>
+
+  <!-- GROWTH (FEATURED) -->
+  <div class="tier featured">
+    <div class="featured-badge">Most Popular</div>
+    <div class="tier-head">
+      <div class="tier-name">Vector Growth</div>
+      <div class="tier-was" id="was-1">AED 4,800</div>
+      <div class="tier-price"><span class="cur">AED</span><span class="pnum" data-m="3,500" data-a="2,800">3,500</span><span class="per"> /mo</span></div>
+      <div class="tier-annual-note" id="ann-1"></div>
+      <div class="tier-save-badge" id="save-1">You save AED 1,300/mo vs à la carte</div>
+      <div class="tier-desc">For serious businesses that want to dominate both Google and AI-generated answers in their category.</div>
+    </div>
+    <div class="tier-cta"><a href="https://wa.me/971552848110?text=Hi%2C%20I%27d%20like%20a%20free%20AI%20Visibility%20Audit%20for%20my%20business%20%E2%80%94%20interested%20in%20Vector%20Growth" class="btn btn-gold" target="_blank">Get Free Audit</a></div>
+    <div class="tier-features">
+      <div class="flabel">Keywords / month</div>
+      <div class="frow hl"><span class="fi g">◆</span><span>AI search keywords</span><span class="fval">15</span></div>
+      <div class="frow hl"><span class="fi g">◆</span><span>SEO keywords</span><span class="fval">15</span></div>
+      <div class="flabel">Content & Citations</div>
+      <div class="frow"><span class="fi y">✓</span><span>Citation-ready blog posts</span><span class="fval">5</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>FAQ citation pages</span><span class="fval">3</span></div>
+      <div class="flabel">AI Platforms</div>
+      <div class="frow"><span class="fi y">✓</span><span>ChatGPT tracking</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Google AI Overviews</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Perplexity tracking</span></div>
+      <div class="frow"><span class="fi n">—</span><span style="color:var(--text3)">Gemini / Claude</span></div>
+      <div class="flabel">Technical</div>
+      <div class="frow"><span class="fi y">✓</span><span>Technical audit (quarterly)</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Advanced schema architecture</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Knowledge Graph + cleanup</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Ongoing tech monitoring</span></div>
+      <div class="flabel">Reporting & Support</div>
+      <div class="frow"><span class="fi y">✓</span><span>Bi-weekly visibility report</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Competitor tracking</span><span class="fval">1</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Priority WhatsApp support</span></div>
+    </div>
+  </div>
+
+  <!-- PRO -->
+  <div class="tier">
+    <div class="tier-head">
+      <div class="tier-name">Vector Pro</div>
+      <div class="tier-was" id="was-2">AED 9,000</div>
+      <div class="tier-price"><span class="cur">AED</span><span class="pnum" data-m="6,500" data-a="5,200">6,500</span><span class="per"> /mo</span></div>
+      <div class="tier-annual-note" id="ann-2"></div>
+      <div class="tier-save-badge" id="save-2">You save AED 2,500/mo vs à la carte</div>
+      <div class="tier-desc">For established brands requiring total AI + search domination, with authority signals across the digital ecosystem.</div>
+    </div>
+    <div class="tier-cta"><a href="https://wa.me/971552848110?text=Hi%2C%20I%27d%20like%20a%20free%20AI%20Visibility%20Audit%20for%20my%20business%20%E2%80%94%20interested%20in%20Vector%20Pro" class="btn btn-outline-gold" target="_blank">Get Free Audit</a></div>
+    <div class="tier-features">
+      <div class="flabel">Keywords / month</div>
+      <div class="frow hl"><span class="fi g">◆</span><span>AI search keywords</span><span class="fval">30</span></div>
+      <div class="frow hl"><span class="fi g">◆</span><span>SEO keywords</span><span class="fval">30</span></div>
+      <div class="flabel">Content & Citations</div>
+      <div class="frow"><span class="fi y">✓</span><span>Citation-ready blog posts</span><span class="fval">10</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>FAQ citation pages</span><span class="fval">5</span></div>
+      <div class="flabel">AI Platforms</div>
+      <div class="frow"><span class="fi y">✓</span><span>ChatGPT tracking</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Google AI Overviews</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Perplexity tracking</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Gemini + Claude tracking</span></div>
+      <div class="flabel">Technical</div>
+      <div class="frow"><span class="fi y">✓</span><span>Technical audit (monthly)</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Full schema management</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Knowledge Graph management</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Ongoing tech monitoring</span></div>
+      <div class="flabel">Authority Distribution</div>
+      <div class="frow"><span class="fi y">✓</span><span>Off-site authority signals</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Third-party citation network</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Community entity reinforcement</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Digital PR & earned media</span></div>
+      <div class="flabel">Reporting & Support</div>
+      <div class="frow"><span class="fi y">✓</span><span>Weekly visibility report</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Competitor tracking</span><span class="fval">3</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Dedicated account manager</span></div>
+      <div class="frow"><span class="fi y">✓</span><span>Monthly strategy call</span></div>
+    </div>
+  </div>
+
+  <!-- ENTERPRISE -->
+  <div class="tier">
+    <div class="tier-head">
+      <div class="tier-name">Enterprise</div>
+      <div class="tier-was" style="visibility:hidden">—</div>
+      <div class="tier-price" style="font-size:28px;color:var(--text2)">Custom</div>
+      <div class="tier-annual-note" style="min-height:16px"></div>
+      <div class="tier-save-badge" style="visibility:hidden">—</div>
+      <div class="tier-desc">For large organisations, multi-location brands, and agencies needing white-label delivery at scale.</div>
+    </div>
+    <div class="tier-cta"><a href="https://wa.me/971552848110?text=Hi%2C%20I%27d%20like%20to%20discuss%20an%20Enterprise%20Search%20Intelligence%20package%20for%20my%20organisation" class="btn btn-ghost" target="_blank">Talk to Us</a></div>
+    <div class="tier-features">
+      <div class="flabel">Everything in Pro, plus</div>
+      <div class="frow"><span class="fi g">◆</span><span>AI keywords</span><span class="fval">Custom</span></div>
+      <div class="frow"><span class="fi g">◆</span><span>SEO keywords</span><span class="fval">Custom</span></div>
+      <div class="frow"><span class="fi g">◆</span><span>Content & citations</span><span class="fval">Custom</span></div>
+      <div class="frow"><span class="fi g">◆</span><span>All AI platforms + custom</span></div>
+      <div class="flabel">Authority & Distribution</div>
+      <div class="frow"><span class="fi g">◆</span><span>Full authority signal suite</span></div>
+      <div class="frow"><span class="fi g">◆</span><span>Extended citation network</span></div>
+      <div class="frow"><span class="fi g">◆</span><span>Digital PR at scale</span></div>
+      <div class="flabel">Advanced</div>
+      <div class="frow"><span class="fi g">◆</span><span>Multi-brand / multi-location</span></div>
+      <div class="frow"><span class="fi g">◆</span><span>White-label reporting</span></div>
+      <div class="frow"><span class="fi g">◆</span><span>Arabic + English built-in</span></div>
+      <div class="frow"><span class="fi g">◆</span><span>Competitor tracking</span><span class="fval">Custom</span></div>
+      <div class="flabel">Support</div>
+      <div class="frow"><span class="fi g">◆</span><span>Dedicated ValGrow team</span></div>
+      <div class="frow"><span class="fi g">◆</span><span>Real-time dashboard</span></div>
+      <div class="frow"><span class="fi g">◆</span><span>Weekly strategy sessions</span></div>
+      <div class="frow"><span class="fi g">◆</span><span>SLA-backed delivery</span></div>
+    </div>
+  </div>
+
+</div><!-- /tiers -->
+
+<div class="div"></div>
+
+<!-- CASE STUDY / PROOF -->
+<div class="proof-section">
+  <div class="proof-header">
+    <span class="section-label">Verified proof — not a claim</span>
+    <div class="section-title">The Protocol <em>works.</em></div>
+    <p style="font-size:14px;color:var(--text3);margin-top:10px;">We ran it on ourselves first. Here are the results.</p>
+  </div>
+
+  <div class="case-card">
+    <div class="case-top">
+      <div>
+        <div class="case-label">Case Study · Protocol Validation · 10 Days</div>
+        <div class="case-title">Zero to #2 on Google.<br>100% AI Citation Rate.</div>
+        <div class="case-sub" style="margin-top:10px;">We targeted the competitive query <strong style="color:var(--text)">"Generative Engine Optimization Agency in Sri Lanka"</strong> — and gave ourselves exactly 10 days. Most agencies would wait 6–12 months. We did it in 240 hours using the same protocol we deploy for every client.</div>
+      </div>
+      <div class="case-stats">
+        <div class="stat-box">
+          <div class="stat-val">#2</div>
+          <div class="stat-label">Google Rank</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">10</div>
+          <div class="stat-label">Days</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">6/6</div>
+          <div class="stat-label">AI Models</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">100%</div>
+          <div class="stat-label">Citation Rate</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-ai">
+      <div class="ai-label">All 6 AI models — verified citations</div>
+      <div class="ai-models">
+        <div class="ai-chip"><span class="dot"></span><strong>ChatGPT</strong><span style="color:var(--green);font-size:10px;font-family:'DM Mono',monospace;">Cited</span></div>
+        <div class="ai-chip"><span class="dot"></span><strong>Perplexity</strong><span style="color:var(--green);font-size:10px;font-family:'DM Mono',monospace;">Cited</span></div>
+        <div class="ai-chip"><span class="dot"></span><strong>Claude</strong><span style="color:var(--green);font-size:10px;font-family:'DM Mono',monospace;">Cited</span></div>
+        <div class="ai-chip"><span class="dot"></span><strong>Grok</strong><span style="color:var(--green);font-size:10px;font-family:'DM Mono',monospace;">Cited</span></div>
+        <div class="ai-chip"><span class="dot"></span><strong>DeepSeek</strong><span style="color:var(--green);font-size:10px;font-family:'DM Mono',monospace;">Cited</span></div>
+        <div class="ai-chip"><span class="dot"></span><strong>Manus AI</strong><span style="color:var(--green);font-size:10px;font-family:'DM Mono',monospace;">Cited</span></div>
+      </div>
+    </div>
+
+    <div class="case-bottom">
+      <div class="case-cta-text"><strong style="color:var(--text)">If we did this for ourselves in 10 days</strong> — imagine what we can do for your brand with a full monthly retainer.</div>
+      <a href="https://valgrowdigital.com/case-studies/protocol-validation-10-days.html" class="case-link" target="_blank">Read the full case study →</a>
+    </div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<!-- WHAT SCALES -->
+<div class="scales-wrap">
+  <div style="text-align:center;margin-bottom:36px;">
+    <span class="section-label">At a glance</span>
+    <div class="section-title">What <em>scales</em> across tiers</div>
+  </div>
+  <div class="scales-grid">
+    <div class="sc">
+      <div class="sc-title">AI + SEO Keywords / month</div>
+      <div class="sr2"><span class="sr2-t">Vector Starter</span><span class="sr2-v">5 AI + 5 SEO</span></div>
+      <div class="sr2"><span class="sr2-t">Vector Growth</span><span class="sr2-v g">15 AI + 15 SEO</span></div>
+      <div class="sr2"><span class="sr2-t">Vector Pro</span><span class="sr2-v">30 AI + 30 SEO</span></div>
+      <div class="sr2"><span class="sr2-t">Enterprise</span><span class="sr2-v">Custom</span></div>
+    </div>
+    <div class="sc">
+      <div class="sc-title">Content & Citation Assets</div>
+      <div class="sr2"><span class="sr2-t">Vector Starter</span><span class="sr2-v">2 blogs + 1 FAQ</span></div>
+      <div class="sr2"><span class="sr2-t">Vector Growth</span><span class="sr2-v g">5 blogs + 3 FAQs</span></div>
+      <div class="sr2"><span class="sr2-t">Vector Pro</span><span class="sr2-v">10 blogs + 5 FAQs</span></div>
+      <div class="sr2"><span class="sr2-t">Enterprise</span><span class="sr2-v">Custom</span></div>
+    </div>
+    <div class="sc">
+      <div class="sc-title">AI Platforms Monitored</div>
+      <div class="sr2"><span class="sr2-t">Vector Starter</span><span class="sr2-v">ChatGPT + Google AI</span></div>
+      <div class="sr2"><span class="sr2-t">Vector Growth</span><span class="sr2-v g">+ Perplexity</span></div>
+      <div class="sr2"><span class="sr2-t">Vector Pro</span><span class="sr2-v">+ Gemini + Claude</span></div>
+      <div class="sr2"><span class="sr2-t">Enterprise</span><span class="sr2-v">All + custom</span></div>
+    </div>
+    <div class="sc">
+      <div class="sc-title">Technical Audit</div>
+      <div class="sr2"><span class="sr2-t">Vector Starter</span><span class="sr2-v">One-time setup</span></div>
+      <div class="sr2"><span class="sr2-t">Vector Growth</span><span class="sr2-v g">Quarterly</span></div>
+      <div class="sr2"><span class="sr2-t">Vector Pro</span><span class="sr2-v">Monthly</span></div>
+      <div class="sr2"><span class="sr2-t">Enterprise</span><span class="sr2-v">Custom</span></div>
+    </div>
+    <div class="sc">
+      <div class="sc-title">Reporting Cadence</div>
+      <div class="sr2"><span class="sr2-t">Vector Starter</span><span class="sr2-v">Monthly</span></div>
+      <div class="sr2"><span class="sr2-t">Vector Growth</span><span class="sr2-v g">Bi-weekly</span></div>
+      <div class="sr2"><span class="sr2-t">Vector Pro</span><span class="sr2-v">Weekly</span></div>
+      <div class="sr2"><span class="sr2-t">Enterprise</span><span class="sr2-v">Real-time</span></div>
+    </div>
+    <div class="sc">
+      <div class="sc-title">Authority Distribution</div>
+      <div class="sr2"><span class="sr2-t">Vector Starter</span><span class="sr2-v" style="color:var(--text4)">Not included</span></div>
+      <div class="sr2"><span class="sr2-t">Vector Growth</span><span class="sr2-v" style="color:var(--text4)">Not included</span></div>
+      <div class="sr2"><span class="sr2-t">Vector Pro</span><span class="sr2-v g">Included</span></div>
+      <div class="sr2"><span class="sr2-t">Enterprise</span><span class="sr2-v">Extended suite</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<!-- COMPARISON TABLE -->
+<div class="compare-wrap">
+  <div class="compare-header">
+    <span class="section-label">Full feature comparison</span>
+    <div class="section-title">Everything <em>side by side</em></div>
+  </div>
+  <table class="ctbl">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>Starter<br><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);font-weight:400">AED 1,800</span></th>
+        <th class="fc">Growth<br><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);font-weight:400">AED 3,500</span></th>
+        <th>Pro<br><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);font-weight:400">AED 6,500</span></th>
+        <th>Enterprise</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="sr"><td colspan="5">Keywords & Optimisation</td></tr>
+      <tr><td>AI search keywords / mo</td><td>5</td><td class="fc cg">15</td><td>30</td><td class="cg">Custom</td></tr>
+      <tr><td>SEO keywords / mo</td><td>5</td><td class="fc cg">15</td><td>30</td><td class="cg">Custom</td></tr>
+      <tr><td>Citation-ready blogs / mo</td><td>2</td><td class="fc cg">5</td><td>10</td><td class="cg">Custom</td></tr>
+      <tr><td>FAQ citation pages / mo</td><td>1</td><td class="fc cg">3</td><td>5</td><td class="cg">Custom</td></tr>
+
+      <tr class="sr"><td colspan="5">AI Platform Coverage</td></tr>
+      <tr><td>ChatGPT</td><td><span class="cy">✓</span></td><td class="fc"><span class="cy">✓</span></td><td><span class="cy">✓</span></td><td><span class="cy">✓</span></td></tr>
+      <tr><td>Google AI Overviews (SGE)</td><td><span class="cy">✓</span></td><td class="fc"><span class="cy">✓</span></td><td><span class="cy">✓</span></td><td><span class="cy">✓</span></td></tr>
+      <tr><td>Perplexity</td><td><span class="cn">—</span></td><td class="fc"><span class="cy">✓</span></td><td><span class="cy">✓</span></td><td><span class="cy">✓</span></td></tr>
+      <tr><td>Gemini + Claude</td><td><span class="cn">—</span></td><td class="fc"><span class="cn">—</span></td><td><span class="cy">✓</span></td><td><span class="cy">✓</span></td></tr>
+      <tr><td>Arabic AI visibility</td><td><span class="cadd">Add-on</span></td><td class="fc"><span class="cadd">Add-on</span></td><td><span class="cadd">Add-on</span></td><td><span class="cy">✓</span></td></tr>
+
+      <tr class="sr"><td colspan="5">Technical SEO</td></tr>
+      <tr><td>Initial entity + schema setup</td><td><span class="cy">✓</span></td><td class="fc"><span class="cy">✓</span></td><td><span class="cy">✓</span></td><td><span class="cy">✓</span></td></tr>
+      <tr><td>Knowledge Graph construction</td><td><span class="cy">✓</span></td><td class="fc"><span class="cy">✓</span></td><td><span class="cy">✓</span></td><td><span class="cy">✓</span></td></tr>
+      <tr><td>NLP + vector optimisation</td><td><span class="cy">✓</span></td><td class="fc"><span class="cy">✓</span></td><td><span class="cy">✓</span></td><td><span class="cy">✓</span></td></tr>
+      <tr><td>Technical audit frequency</td><td>One-time</td><td class="fc cg">Quarterly</td><td>Monthly</td><td class="cg">Custom</td></tr>
+      <tr><td>Ongoing technical monitoring</td><td><span class="cn">—</span></td><td class="fc"><span class="cy">✓</span></td><td><span class="cy">✓</span></td><td><span class="cy">✓</span></td></tr>
+
+      <tr class="sr"><td colspan="5">Authority Distribution</td></tr>
+      <tr><td>Off-site authority signals</td><td><span class="cn">—</span></td><td class="fc"><span class="cn">—</span></td><td><span class="cy">✓</span></td><td><span class="cy">✓</span></td></tr>
+      <tr><td>Third-party citation network</td><td><span class="cn">—</span></td><td class="fc"><span class="cn">—</span></td><td><span class="cy">✓</span></td><td><span class="cy">✓</span></td></tr>
+      <tr><td>Community entity reinforcement</td><td><span class="cn">—</span></td><td class="fc"><span class="cn">—</span></td><td><span class="cy">✓</span></td><td><span class="cy">✓</span></td></tr>
+      <tr><td>Digital PR & earned media</td><td><span class="cn">—</span></td><td class="fc"><span class="cn">—</span></td><td><span class="cy">✓</span></td><td><span class="cy">✓</span></td></tr>
+
+      <tr class="sr"><td colspan="5">Reporting & Intelligence</td></tr>
+      <tr><td>Visibility report</td><td>Monthly</td><td class="fc cg">Bi-weekly</td><td>Weekly</td><td class="cg">Real-time</td></tr>
+      <tr><td>Competitor tracking</td><td><span class="cn">—</span></td><td class="fc cg">1</td><td>3</td><td class="cg">Custom</td></tr>
+      <tr><td>White-label reports</td><td><span class="cn">—</span></td><td class="fc"><span class="cn">—</span></td><td><span class="cn">—</span></td><td><span class="cy">✓</span></td></tr>
+
+      <tr class="sr"><td colspan="5">Support</td></tr>
+      <tr><td>Support channel</td><td>Email</td><td class="fc cg">WhatsApp Priority</td><td>Dedicated Manager</td><td class="cg">Dedicated Team</td></tr>
+      <tr><td>Strategy call</td><td><span class="cn">—</span></td><td class="fc"><span class="cn">—</span></td><td>Monthly</td><td class="cg">Weekly</td></tr>
+      <tr><td>Annual billing discount</td><td>20% off</td><td class="fc">20% off</td><td>20% off</td><td class="cg">Negotiable</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="div"></div>
+
+<!-- CTA -->
+<div class="cta-wrap" id="contact">
+  <div class="cta-box">
+    <div class="cta-title">Start with a free AI Visibility Audit</div>
+    <p class="cta-sub">We'll show you exactly where your brand stands in ChatGPT, Perplexity, Google AI, and more — right now. Takes 24 hours. Zero commitment.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/971552848110?text=Hi%2C%20I%27d%20like%20a%20free%20AI%20Visibility%20Audit%20for%20my%20business" class="btn btn-gold" target="_blank">Request Free Audit on WhatsApp</a>
+      <a href="https://wa.me/971552848110?text=Hi%2C%20I%27d%20like%20to%20learn%20more%20about%20the%20ValGrow%20Vector%20Protocol" class="btn btn-ghost" target="_blank">Ask a Question</a>
+    </div>
+    <div class="cta-note">+971 55 284 8110 &nbsp;·&nbsp; Dubai, UAE &nbsp;·&nbsp; valgrowlabs.com</div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:24px 24px 44px;font-family:'DM Mono',monospace;font-size:10px;color:var(--text4);letter-spacing:.08em;">
+  VALGROW LABS © 2026 · VECTOR PROTOCOL™ · DUBAI, UAE · <a href="https://valgrowlabs.com" style="color:var(--text3);text-decoration:none;">VALGROWLABS.COM</a>
+</div>
+
+<script>
+// BILLING TOGGLE
+let mode = 'monthly';
+function setBilling(m, el) {
+  mode = m;
+  document.querySelectorAll('.bt-opt').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.pnum').forEach(el => {
+    el.textContent = m === 'annual' ? el.dataset.a : el.dataset.m;
+  });
+  // Annual notes
+  const savings = [
+    {mo:1800,an:1440},
+    {mo:3500,an:2800},
+    {mo:6500,an:5200}
+  ];
+  for (let i=0;i<3;i++) {
+    const ann = document.getElementById('ann-'+i);
+    const sav = document.getElementById('save-'+i);
+    if (m === 'annual') {
+      const yearly = ((savings[i].mo - savings[i].an) * 12).toLocaleString();
+      ann.innerHTML = '<span style="color:var(--green);font-size:11px;">↓ Save AED '+yearly+' per year</span>';
+      sav.style.visibility = 'visible';
+    } else {
+      ann.innerHTML = '';
+      sav.style.visibility = 'visible';
+    }
+  }
+}
+</script>
+</body>
+</html>
